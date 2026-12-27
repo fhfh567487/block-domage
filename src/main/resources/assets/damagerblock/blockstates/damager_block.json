@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "damagerblock:block/damager_block" }
+  }
+}
