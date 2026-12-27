@@ -13,12 +13,10 @@ public class DamagerScreenHandler extends ScreenHandler {
     private final DamagerBlockEntity blockEntity;
     private final PropertyDelegate properties;
 
-    // Client constructor: the block position is sent in the opening packet.
     public DamagerScreenHandler(int syncId, PlayerInventory playerInventory, BlockPos blockPos) {
         this(syncId, playerInventory, blockPos, null, new ArrayPropertyDelegate(2));
     }
 
-    // Server constructor: properties are read directly from the block entity.
     public DamagerScreenHandler(int syncId, PlayerInventory playerInventory,
                                 BlockPos blockPos, DamagerBlockEntity blockEntity) {
         this(syncId, playerInventory, blockPos, blockEntity, blockEntity);
@@ -44,14 +42,14 @@ public class DamagerScreenHandler extends ScreenHandler {
 
     @Override
     public boolean onButtonClick(PlayerEntity player, int id) {
-        if (blockEntity == null || player.getWorld() != blockEntity.getWorld()) {
+        if (blockEntity == null || player.getEntityWorld() != blockEntity.getWorld()) {
             return false;
         }
         if (player.squaredDistanceTo(
                 blockPos.getX() + 0.5,
                 blockPos.getY() + 0.5,
                 blockPos.getZ() + 0.5
-        ) > 64.0 || !player.getWorld().getBlockState(blockPos).isOf(DamagerMod.DAMAGER_BLOCK)) {
+        ) > 64.0 || !player.getEntityWorld().getBlockState(blockPos).isOf(DamagerMod.DAMAGER_BLOCK)) {
             return false;
         }
 
@@ -69,7 +67,7 @@ public class DamagerScreenHandler extends ScreenHandler {
 
     @Override
     public boolean canUse(PlayerEntity player) {
-        return player.getWorld().getBlockState(blockPos).isOf(DamagerMod.DAMAGER_BLOCK)
+        return player.getEntityWorld().getBlockState(blockPos).isOf(DamagerMod.DAMAGER_BLOCK)
                 && player.squaredDistanceTo(
                     blockPos.getX() + 0.5,
                     blockPos.getY() + 0.5,
