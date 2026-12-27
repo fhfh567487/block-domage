@@ -42,8 +42,6 @@ public class DamagerScreen extends HandledScreen<DamagerScreenHandler> {
                 .dimensions(left + 146, top + 94, 42, 22)
                 .build()
         );
-
-        refreshButtons();
     }
 
     private void clickServerButton(int buttonId) {
@@ -52,14 +50,8 @@ public class DamagerScreen extends HandledScreen<DamagerScreenHandler> {
         }
     }
 
-    @Override
-    public void tick() {
-        super.tick();
-        refreshButtons();
-    }
-
     private void refreshButtons() {
-        if (toggleButton == null) {
+        if (toggleButton == null || radiusDownButton == null || radiusUpButton == null) {
             return;
         }
 
@@ -82,6 +74,8 @@ public class DamagerScreen extends HandledScreen<DamagerScreenHandler> {
 
     @Override
     protected void drawForeground(DrawContext context, int mouseX, int mouseY) {
+        refreshButtons();
+
         context.drawCenteredTextWithShadow(
             this.textRenderer,
             Text.literal("БЛОК ДАМАГЕР"),
