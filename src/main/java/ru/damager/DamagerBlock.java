@@ -1,7 +1,6 @@
 package ru.damager;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;
 import net.minecraft.entity.mob.HostileEntity;
@@ -36,7 +35,7 @@ public class DamagerBlock extends BlockWithEntity {
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos,
                                  PlayerEntity player, BlockHitResult hit) {
-        if (!world.isClient && world.getBlockEntity(pos) instanceof DamagerBlockEntity damager) {
+        if (world instanceof ServerWorld && world.getBlockEntity(pos) instanceof DamagerBlockEntity damager) {
             player.openHandledScreen(damager);
         }
         return ActionResult.SUCCESS;
@@ -46,7 +45,7 @@ public class DamagerBlock extends BlockWithEntity {
     protected void onBlockAdded(BlockState state, World world, BlockPos pos,
                                 BlockState oldState, boolean notify) {
         super.onBlockAdded(state, world, pos, oldState, notify);
-        if (!world.isClient && oldState.getBlock() != this) {
+        if (world instanceof ServerWorld && oldState.getBlock() != this) {
             world.scheduleBlockTick(pos, this, ATTACK_INTERVAL_TICKS);
         }
     }
