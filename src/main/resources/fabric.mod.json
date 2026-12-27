@@ -3,12 +3,13 @@
   "id": "damagerblock",
   "version": "${version}",
   "name": "Damager Block",
-  "description": "Автоматический блок, атакующий враждебных мобов рядом с собой.",
+  "description": "Интерактивный блок, который атакует враждебных мобов и имеет меню настроек.",
   "authors": ["fhfh567487"],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["ru.damager.DamagerMod"]
+    "main": ["ru.damager.DamagerMod"],
+    "client": ["ru.damager.client.DamagerClient"]
   },
   "depends": {
     "fabricloader": ">=0.18.0",
