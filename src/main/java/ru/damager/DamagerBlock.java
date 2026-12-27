@@ -22,7 +22,7 @@ public class DamagerBlock extends Block {
     protected void onBlockAdded(BlockState state, World world, BlockPos pos,
                                 BlockState oldState, boolean notify) {
         super.onBlockAdded(state, world, pos, oldState, notify);
-        if (!world.isClient) {
+        if (world instanceof ServerWorld) {
             world.scheduleBlockTick(pos, this, ATTACK_INTERVAL_TICKS);
         }
     }
